@@ -91,6 +91,7 @@ class Answer(Record):
     citations: tuple[Citation, ...] = Field(default=(), max_length=80)
     retrieved_results: tuple[HttpUrl, ...] = Field(default=(), max_length=100)
     search_results: tuple[HttpUrl, ...] = Field(default=(), max_length=100)
+    search_basis: str = ""
     provenance: str = ""
     observed_at: str | None = None
     region: str = "US"

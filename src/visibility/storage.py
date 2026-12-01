@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -183,6 +184,57 @@ class Store:
             {**row["plan"], "cells": [{**cell["result"], "state": cell["state"]} for cell in cells]}
         )
 
+    @contextmanager
+    def scan_lock(self, scan: UUID) -> Iterator[None]:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT pg_try_advisory_lock(hashtextextended(%s,0)) AS acquired", (str(scan),)
+            ).fetchone()
+            if row is None or not row["acquired"]:
+                raise ValueError("An active runner already holds this scan")
+            conn.commit()
+            yield
+
+    def recover_interrupted(self, scan: UUID) -> None:
+        with self.connect() as conn:
+            cells = conn.execute(
+                """SELECT prompt_key,model_key,repeat_no,turn_id,result FROM visibility.cell
+                WHERE scan_id=%s AND state='running' FOR UPDATE""",
+                (scan,),
+            ).fetchall()
+            for row in cells:
+                trace = row["turn_id"]
+                sent = conn.execute(
+                    """SELECT 1 FROM llm_audit.llm_attempts a
+                    JOIN llm_audit.agent_runs r ON r.id=a.agent_run_id WHERE r.turn_id=%s LIMIT 1""",
+                    (trace,),
+                ).fetchone()
+                state = "interrupted" if sent else "pending"
+                diagnostic = (
+                    "Prior worker stopped after dispatch. Check its OpenRouter receipt before rerunning."
+                    if sent
+                    else None
+                )
+                result = Cell.model_validate({**row["result"], "state": state, "error": diagnostic})
+                conn.execute(
+                    """UPDATE llm_audit.conversations SET state='interrupted',finished_at=now()
+                    WHERE id=(SELECT conversation_id FROM llm_audit.turns WHERE id=%s)""",
+                    (trace,),
+                )
+                conn.execute(
+                    "UPDATE llm_audit.turns SET state='interrupted',finished_at=now() WHERE id=%s",
+                    (trace,),
+                )
+                conn.execute(
+                    "UPDATE llm_audit.agent_runs SET state='interrupted',finished_at=now() WHERE turn_id=%s AND state='running'",
+                    (trace,),
+                )
+                conn.execute(
+                    """UPDATE visibility.cell SET state=%s,result=%s,finished_at=now()
+                    WHERE scan_id=%s AND turn_id=%s""",
+                    (state, Jsonb(result.model_dump(mode="json")), scan, trace),
+                )
+
     def claim(
         self, scan: UUID, cell: Cell, prompt: Prompt, model: Model, card_id: int
     ) -> Trace | None:
@@ -303,11 +355,7 @@ class Store:
                     (generation, attempt),
                 ).fetchone()
                 owner = prior["id"] if prior else None
-            saved_response = {
-                key: body[key]
-                for key in ("id", "model", "provider", "usage", "choices")
-                if key in body
-            }
+            saved_response = scrub_response(body)
             conn.execute(
                 """UPDATE llm_audit.llm_attempts SET state=%s, served_model=%s, provider=%s,
                 generation_id=%s, response_id=%s, openrouter_request_id=%s, accounted_by_attempt_id=%s,
@@ -409,7 +457,9 @@ class Store:
                 (cell.state, Jsonb(cell.model_dump(mode="json")), scan, trace.turn),
             )
 
-    def attach_search_results(self, scan: UUID, prompt_key: str, urls: list[str]) -> int:
+    def attach_search_results(
+        self, scan: UUID, prompt_key: str, urls: list[str], basis: str
+    ) -> int:
         with self.connect() as conn:
             rows = conn.execute(
                 """SELECT model_key,repeat_no,result FROM visibility.cell
@@ -420,6 +470,7 @@ class Store:
             for row in rows:
                 data = row["result"]
                 data["answer"]["search_results"] = normalized
+                data["answer"]["search_basis"] = basis
                 conn.execute(
                     """UPDATE visibility.cell SET result=%s
                     WHERE scan_id=%s AND prompt_key=%s AND model_key=%s AND repeat_no=%s""",
@@ -432,3 +483,23 @@ def inserted(cursor: psycopg.Cursor[DictRow]) -> int:
     row = cursor.fetchone()
     assert row is not None
     return int(row["id"])
+
+
+def scrub_response(body: dict[str, Any]) -> dict[str, Any]:
+    summary: dict[str, Any] = {
+        key: body[key] for key in ("id", "model", "provider", "usage") if key in body
+    }
+    options = body.get("choices") or []
+    summary["choices"] = [
+        {
+            "finish_reason": option.get("finish_reason"),
+            "message": {
+                key: value
+                for key, value in (option.get("message") or {}).items()
+                if key in {"role", "content", "annotations", "refusal"}
+            },
+        }
+        for option in options
+        if isinstance(option, dict)
+    ]
+    return summary

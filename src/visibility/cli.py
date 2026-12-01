@@ -4,6 +4,7 @@ import argparse
 import json
 import logging
 from collections import Counter
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from uuid import UUID
@@ -16,6 +17,8 @@ from visibility.config import ROOT, db_url, load_card, router_key
 from visibility.demo import demo, demo_prompts
 from visibility.domain import Prompt, Snapshot, report
 from visibility.evals import run_evals
+from visibility.reconcile import assign_fx, reconcile
+from visibility.refresh import refresh_citations
 from visibility.router import OpenRouter
 from visibility.service import ScanRunner, plan
 from visibility.storage import Store
@@ -90,6 +93,14 @@ def parser() -> argparse.ArgumentParser:
     serp.add_argument(
         "path", type=Path, help="Ordered JSON array of URLs from a matching organic SERP"
     )
+    for name in ("reconcile", "spend", "refresh-citations"):
+        audit = tasks.add_parser(name)
+        audit.add_argument("scan_id", type=UUID)
+    fx = tasks.add_parser("record-fx")
+    fx.add_argument("date", type=date.fromisoformat)
+    fx.add_argument("gbp_per_usd", type=Decimal)
+    fx.add_argument("source")
+    serp.add_argument("--basis", default="Organic browser list")
     summary = tasks.add_parser("report")
     summary.add_argument("scan_id", type=UUID)
     return cli
@@ -182,7 +193,21 @@ def main() -> None:
             if not isinstance(raw, list) or not 1 <= len(raw) <= 100:
                 raise ValueError("Include 1–100 ordered search result URLs")
             urls = [str(HttpUrl(value)) for value in raw]
-            print(store.attach_search_results(args.scan_id, args.prompt_key, urls))
+            print(store.attach_search_results(args.scan_id, args.prompt_key, urls, args.basis))
+        elif args.command == "refresh-citations":
+            print(refresh_citations(store, args.scan_id))
+        elif args.command == "reconcile":
+            print(json.dumps(reconcile(store, args.scan_id, router_key())))
+        elif args.command == "spend":
+            with store.connect() as conn:
+                totals = conn.execute(
+                    "SELECT * FROM visibility.scan_spend WHERE scan_id=%s", (args.scan_id,)
+                ).fetchone()
+                print(json.dumps(totals, default=str, indent=2))
+        elif args.command == "record-fx":
+            if not args.gbp_per_usd.is_finite() or args.gbp_per_usd <= 0 or not args.source.strip():
+                raise ValueError("An FX rate requires a positive amount and source")
+            print(assign_fx(store, args.date, args.gbp_per_usd, args.source))
         elif args.command == "report":
             current: Snapshot = store.snapshot(args.scan_id)
             print(report(list(current.cells)).model_dump_json(indent=2))

@@ -7,10 +7,11 @@ from time import monotonic
 from typing import Any, Protocol
 
 from openai import APIConnectionError, APIStatusError, OpenAI
-from pydantic import Field, HttpUrl, ValidationError
+from pydantic import Field, ValidationError
 
 from visibility.config import Card
 from visibility.domain import (
+    BRANDS,
     Answer,
     Citation,
     Entity,
@@ -207,7 +208,7 @@ def answer_from_response(receipt: Receipt, model: Model) -> Answer:
         # Hosted search may annotate every retrieved result. It counts as a citation only when
         # linked in the answer or when the provider supplies an in-answer position.
         results[key] = candidate
-        if attached and data.get("uncited") is not True:
+        if inline is not None or (attached and data.get("uncited") is not True):
             links[key] = candidate
             verified.add(key)
     valid_links = [ref for key, ref in links.items() if key in verified]
@@ -295,8 +296,16 @@ def apply_extractor(answer: Answer, receipt: Receipt) -> Answer:
     return answer.model_copy(update={"citations": tuple(refs)})
 
 
-def url_or_none(value: str) -> HttpUrl | None:
-    try:
-        return HttpUrl(value)
-    except ValidationError:
-        return None
+def normalize_entity(entity: Entity) -> Entity:
+    brand = next(
+        (name for name in BRANDS if name.casefold() == entity.brand.casefold()), entity.brand
+    )
+    family = next(
+        (
+            name
+            for name in BRANDS.get(brand, ())
+            if entity.product and contains(entity.product, name)
+        ),
+        entity.product,
+    )
+    return entity.model_copy(update={"brand": brand, "product": family})

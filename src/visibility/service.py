@@ -66,6 +66,11 @@ class ScanRunner:
         self.card = card
 
     def run(self, scan: UUID, workers: int = 3) -> None:
+        with self.store.scan_lock(scan):
+            self.store.recover_interrupted(scan)
+            self._run_pending(scan, workers)
+
+    def _run_pending(self, scan: UUID, workers: int) -> None:
         snapshot = self.store.snapshot(scan)
         if snapshot.card_version != self.card.version:
             raise ValueError("Scan must use its pinned card version")

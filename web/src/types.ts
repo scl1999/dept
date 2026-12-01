@@ -1,6 +1,7 @@
-export type ScanMode = 'demo' | 'live' | 'surface';
-export type Cohort = 'unbranded' | 'branded' | 'all';
-export type State = 'pending' | 'running' | 'complete' | 'failed' | 'unavailable' | 'interrupted';
+export type ScanMode = "demo" | "live" | "surface";
+export type Cohort = "unbranded" | "branded" | "all";
+export type State =
+  "pending" | "running" | "complete" | "failed" | "unavailable" | "interrupted";
 
 export interface Scan {
   id: string;
@@ -23,7 +24,7 @@ export interface Prompt {
   category: string;
   intent: string;
   product: string | null;
-  cohort: Exclude<Cohort, 'all'>;
+  cohort: Exclude<Cohort, "all">;
   evidence: string[];
   basis: string;
 }
@@ -46,6 +47,7 @@ export interface Cell {
     provenance: string;
     citations: Citation[];
     search_results: string[];
+    search_basis: string;
     retrieved_results: string[];
     observed_at: string | null;
     region: string;

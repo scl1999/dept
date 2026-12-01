@@ -8,7 +8,7 @@ from psycopg.types.json import Jsonb
 
 from visibility.config import ROOT, Card
 from visibility.domain import cite
-from visibility.storage import Store, commit_id, digest, inserted
+from visibility.storage import Store, commit_id, digest
 
 
 def run_evals(store: Store, card: Card, output: Path = ROOT / "eval_results") -> Path:
@@ -28,28 +28,27 @@ def run_evals(store: Store, card: Card, output: Path = ROOT / "eval_results") ->
         ).fetchone()
         if prior and prior["manifest_sha256"] != suite_hash:
             raise ValueError("Eval suite version has drifted")
-        suite_id = (
-            int(prior["id"])
-            if prior
-            else inserted(
-                conn.execute(
-                    """INSERT INTO llm_audit.eval_suites
+        suite_row = (
+            prior
+            or conn.execute(
+                """INSERT INTO llm_audit.eval_suites
             (suite_key,version,git_commit,manifest_path,manifest_sha256,scorer_version,cases,scoring_config,gates)
             VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
-                    (
-                        manifest["suite_key"],
-                        manifest["version"],
-                        build,
-                        card.eval_suite,
-                        suite_hash,
-                        manifest["scorer_version"],
-                        Jsonb(manifest["cases"]),
-                        Jsonb(manifest["scoring_config"]),
-                        Jsonb(manifest["gates"]),
-                    ),
-                )
-            )
+                (
+                    manifest["suite_key"],
+                    manifest["version"],
+                    build,
+                    card.eval_suite,
+                    suite_hash,
+                    manifest["scorer_version"],
+                    Jsonb(manifest["cases"]),
+                    Jsonb(manifest["scoring_config"]),
+                    Jsonb(manifest["gates"]),
+                ),
+            ).fetchone()
         )
+        assert suite_row is not None
+        suite_id: UUID = suite_row["id"]
         baseline = conn.execute(
             """SELECT id FROM llm_audit.eval_runs WHERE suite_id=%s AND state='completed'
             AND mode='hermetic' ORDER BY finished_at DESC LIMIT 1""",
