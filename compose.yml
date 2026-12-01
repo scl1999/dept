@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: visibility
+      POSTGRES_USER: visibility
+      POSTGRES_PASSWORD: local-development-only
+    ports:
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - visibility_pg:/var/lib/postgresql/data
+volumes:
+  visibility_pg:
