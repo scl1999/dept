@@ -538,6 +538,35 @@ select {
   overflow-wrap: anywhere;
   line-height: 1.55;
 }
+.answer-body p {
+  white-space: normal;
+  margin: 0.8em 0;
+}
+.answer-body ul,
+.answer-body ol {
+  padding-inline-start: 1.55em;
+  line-height: 1.55;
+}
+.answer-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.evidence-rankings {
+  margin-top: 16px;
+}
+.answer-source-heading {
+  margin-top: 16px;
+}
+.answer-source-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.answer-source-heading p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
 .answer small {
   color: var(--muted);
 }

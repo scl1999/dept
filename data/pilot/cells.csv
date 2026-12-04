@@ -1,0 +1,412 @@
+dataset_id,prompt_key,model_key,repeat_no,state,error
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-01,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-01,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-01,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-02,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-02,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-02,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-03,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-03,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,baseline-03,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-01,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-01,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-01,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-02,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-02,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-02,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-03,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-03,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-03,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-03,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-03,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-03,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-04,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-04,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-04,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-05,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-05,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-05,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-05,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-05,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-05,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-06,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-06,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-06,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-07,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-07,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-07,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-08,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-08,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-08,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-09,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-09,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-09,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-10,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-10,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-10,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-11,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-11,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-11,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-12,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-12,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-12,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-12,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-12,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-12,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-13,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-13,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-13,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-14,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-14,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-14,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-15,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-15,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-15,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-16,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-16,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-16,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-17,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-17,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-17,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-17,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-17,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-17,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-18,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-18,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-18,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-19,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-19,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-19,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-20,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-20,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-20,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-21,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-21,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-21,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-21,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-21,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-21,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-22,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-22,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-22,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-23,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-23,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-23,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-24,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-24,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-24,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-25,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-25,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-25,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-25,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-25,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-25,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-26,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-26,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-26,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-27,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-27,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-27,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-28,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-28,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-28,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-28,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-28,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-28,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-29,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-29,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-29,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-29,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-29,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-29,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-30,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-30,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-30,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-31,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-31,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-31,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-32,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-32,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-32,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-33,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-33,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-33,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-33,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-33,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-33,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-34,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-34,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-34,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-35,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-35,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-35,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-35,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-35,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-35,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-36,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-36,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-36,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-37,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-37,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-37,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-38,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-38,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-38,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-39,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-39,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-39,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-40,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-40,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-40,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-41,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-41,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-41,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-42,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-42,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-42,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-42,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-42,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-42,gpt-sol,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-43,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-43,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-43,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-44,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-44,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-44,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-45,gpt-astra,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-45,gpt-astra,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-45,gpt-luna,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-45,gpt-luna,2,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-45,gpt-sol,1,complete,\N
+5d22231c-7e29-4615-99a4-100fe534fde8,shop-45,gpt-sol,2,complete,\N
+782af0f8-932b-4dde-96cf-5b7fdae70254,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,alexa-shopping,1,unavailable,The signed-out storefront displayed no Alexa for Shopping control.
+782af0f8-932b-4dde-96cf-5b7fdae70254,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,chatgpt-shopping,1,pending,\N
+782af0f8-932b-4dde-96cf-5b7fdae70254,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,google-ai-mode,1,unavailable,Google displayed a reCAPTCHA before returning an AI Mode result.
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-haiku,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-sonnet,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-carbon,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-hydrogen,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-neon,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-astra,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-luna,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-sol,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,meta-ember,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,meta-spark,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-haiku,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-sonnet,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gemini-carbon,1,failed,APITimeoutError
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gemini-hydrogen,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gemini-neon,1,failed,APITimeoutError
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gpt-astra,1,failed,APITimeoutError
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gpt-luna,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gpt-sol,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,meta-ember,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,meta-spark,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-haiku,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-sonnet,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gemini-carbon,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gemini-hydrogen,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gemini-neon,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gpt-astra,1,failed,HTTP 402
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gpt-luna,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gpt-sol,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,meta-ember,1,complete,\N
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,meta-spark,1,complete,\N
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-haiku,1,complete,\N
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-sonnet,1,complete,\N
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-carbon,1,failed,APITimeoutError
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-hydrogen,1,failed,Empty answer
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-neon,1,failed,APITimeoutError
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-astra,1,complete,\N
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-luna,1,failed,APITimeoutError
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-sol,1,complete,\N
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,meta-ember,1,complete,\N
+ad50448f-9bed-40da-a9fb-dbc0f080678d,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,meta-spark,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-neon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gemini-carbon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-sol,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-luna,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,gpt-astra,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-sonnet,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-haiku,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,meta-ember,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-discover,meta-spark,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,gemini-neon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,gemini-carbon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,gpt-sol,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,gpt-luna,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,gpt-astra,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,claude-sonnet,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,claude-haiku,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,meta-ember,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-compare,meta-spark,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,gemini-neon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,gemini-carbon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,gpt-sol,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,gpt-luna,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,gpt-astra,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,claude-sonnet,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,claude-haiku,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,meta-ember,1,complete,\N
+demo,en-us-category-products-carpetcleaners-portablecarpetcleaners-choose,meta-spark,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gemini-neon,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gemini-carbon,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gpt-sol,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gpt-luna,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,gpt-astra,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-sonnet,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-haiku,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,meta-ember,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-discover,meta-spark,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,gemini-neon,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,gemini-carbon,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,gpt-sol,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,gpt-luna,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,gpt-astra,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,claude-sonnet,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,claude-haiku,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,meta-ember,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-compare,meta-spark,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,gemini-neon,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,gemini-carbon,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,gpt-sol,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,gpt-luna,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,gpt-astra,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,claude-sonnet,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,claude-haiku,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,meta-ember,1,complete,\N
+demo,en-us-category-products-wetdryvacuumsandspinmops-crosswave-choose,meta-spark,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gemini-neon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gemini-carbon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gpt-sol,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gpt-luna,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,gpt-astra,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-sonnet,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-haiku,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,meta-ember,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-discover,meta-spark,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,gemini-neon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,gemini-carbon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,gpt-sol,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,gpt-luna,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,gpt-astra,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,claude-sonnet,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,claude-haiku,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,meta-ember,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-compare,meta-spark,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,gemini-hydrogen,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,gemini-neon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,gemini-carbon,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,gpt-sol,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,gpt-luna,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,gpt-astra,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,claude-sonnet,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,claude-haiku,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,meta-ember,1,complete,\N
+demo,en-us-category-products-carpetcleaners-uprightcarpetcleaners-choose,meta-spark,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,gemini-hydrogen,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,gemini-neon,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,gemini-carbon,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,gpt-sol,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,gpt-luna,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,gpt-astra,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,claude-sonnet,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,claude-haiku,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,meta-ember,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-verify,meta-spark,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,gemini-hydrogen,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,gemini-neon,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,gemini-carbon,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,gpt-sol,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,gpt-luna,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,gpt-astra,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,claude-sonnet,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,claude-haiku,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,meta-ember,1,complete,\N
+demo,en-us-product-little-green-portable-carpet-upholstery-cleaner-1400b-html-check,meta-spark,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,gemini-hydrogen,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,gemini-neon,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,gemini-carbon,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,gpt-sol,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,gpt-luna,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,gpt-astra,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,claude-sonnet,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,claude-haiku,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,meta-ember,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-verify,meta-spark,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,gemini-hydrogen,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,gemini-neon,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,gemini-carbon,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,gpt-sol,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,gpt-luna,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,gpt-astra,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,claude-sonnet,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,claude-haiku,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,meta-ember,1,complete,\N
+demo,en-us-product-crosswave-multisurface-wet-dry-vac-1785a-html-check,meta-spark,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,gemini-hydrogen,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,gemini-neon,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,gemini-carbon,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,gpt-sol,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,gpt-luna,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,gpt-astra,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,claude-sonnet,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,claude-haiku,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,meta-ember,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-verify,meta-spark,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,gemini-hydrogen,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,gemini-neon,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,gemini-carbon,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,gpt-sol,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,gpt-luna,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,gpt-astra,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,claude-sonnet,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,claude-haiku,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,claude-terra,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,claude-sol,1,unavailable,No matching OpenRouter catalogue ID
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,meta-ember,1,complete,\N
+demo,en-us-product-proheat-2x-revolution-pet-pro-carpet-cleaner-1986-html-check,meta-spark,1,complete,\N

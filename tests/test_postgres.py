@@ -10,8 +10,10 @@ import pytest
 
 from visibility import storage
 from visibility.config import ROOT, load_card
+from visibility.csv_archive import read_study
 from visibility.demo import demo_prompts
 from visibility.evals import run_evals
+from visibility.offline import save_archive
 from visibility.router import Receipt
 from visibility.service import ScanRunner, plan
 from visibility.storage import Store
@@ -112,3 +114,14 @@ def test_fresh_migration_upgrade_immutable_registry_spend_and_evals(
     output = run_evals(store, card, tmp_path / "eval_results")
     assert output.name.endswith(".txt")
     assert "Accuracy 100.0000% · gate pass" in output.read_text()
+
+    archive = tmp_path / "csv"
+    save_archive(store, archive)
+
+    study = read_study(archive)
+    saved_scan = next(dataset for dataset in study["datasets"] if dataset["id"] == str(scan))
+    assert len(saved_scan["cells"]) == 2
+    assert all(cell["answer"]["citations"][0]["inline"] for cell in saved_scan["cells"])
+    assert (archive / "database" / "llm_audit.llm_attempts.csv").is_file()
+    with pytest.raises(FileExistsError):
+        save_archive(store, archive)

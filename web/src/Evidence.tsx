@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, ExternalLink, Link2, Search } from "lucide-react";
 import type { Cell, Prompt, Report, Snapshot } from "./types";
 import { Panel, Ranks } from "./components";
+import { AnswerText } from "./AnswerText";
 
 const cellKey = (cell: Cell) =>
   `${cell.prompt_key}/${cell.model_key}/${cell.repeat_no}`;
@@ -45,6 +46,7 @@ export function Evidence({
   const cell =
     choices.find((c) => cellKey(c) === pickedCell) ??
     (product ? choices.find(supportsProduct) : undefined) ??
+    choices.find((c) => c.state === "complete" && c.answer?.citations.length) ??
     choices.find((c) => c.state === "complete") ??
     choices[0];
   const refs =
@@ -64,42 +66,6 @@ export function Evidence({
     : "";
   return (
     <>
-      <div className="two-col">
-        <Panel
-          title="What sources support"
-          description="Observed supporting evidence for a named product"
-          extra={
-            <>
-              <label className="sr-only" htmlFor="product">
-                Product
-              </label>
-              <select
-                id="product"
-                value={selection}
-                onChange={(event) => {
-                  setPickedPrompt("");
-                  setPickedCell("");
-                  setProduct(event.target.value);
-                }}
-              >
-                <option value="">Top ranked product</option>
-                {data.products.map((p) => (
-                  <option key={p.key}>{p.key}</option>
-                ))}
-              </select>
-            </>
-          }
-        >
-          {overviewProduct && <p className="feature-name">{overviewProduct}</p>}
-          <Ranks rows={data.reasons[overviewProduct] ?? []} />
-        </Panel>
-        <Panel
-          title="Where the citations appear"
-          description="Source types for the selected product"
-        >
-          <Ranks rows={data.product_sources[overviewProduct] ?? []} />
-        </Panel>
-      </div>
       <Panel
         title="Answer and source evidence"
         description="Inspect the exact question, available response and captured sources"
@@ -161,9 +127,9 @@ export function Evidence({
         )}
         {cell?.answer ? (
           <>
-            <details className="answer">
-              <summary>Read captured answer</summary>
-              <p>{cell.answer.text}</p>
+            <details className="answer" key={cellKey(cell)} open>
+              <summary>Captured answer</summary>
+              <AnswerText text={cell.answer.text} />
               <small>
                 {cell.answer.provenance}
                 {cell.answer.observed_at
@@ -185,6 +151,15 @@ export function Evidence({
                   ))}
                 </ol>
               </details>
+            )}
+            {refs.length > 0 && (
+              <div className="answer-source-heading">
+                <h3>Citation evidence</h3>
+                <p>
+                  Sources here include provider citations supplied without an
+                  inline position.
+                </p>
+              </div>
             )}
             <ul className="sources">
               {refs.map((ref, index) => (
@@ -226,6 +201,42 @@ export function Evidence({
           </p>
         )}
       </Panel>
+      <div className="two-col evidence-rankings">
+        <Panel
+          title="What sources support"
+          description="Observed supporting evidence for a named product"
+          extra={
+            <>
+              <label className="sr-only" htmlFor="product">
+                Product
+              </label>
+              <select
+                id="product"
+                value={selection}
+                onChange={(event) => {
+                  setPickedPrompt("");
+                  setPickedCell("");
+                  setProduct(event.target.value);
+                }}
+              >
+                <option value="">Top ranked product</option>
+                {data.products.map((p) => (
+                  <option key={p.key}>{p.key}</option>
+                ))}
+              </select>
+            </>
+          }
+        >
+          {overviewProduct && <p className="feature-name">{overviewProduct}</p>}
+          <Ranks rows={data.reasons[overviewProduct] ?? []} />
+        </Panel>
+        <Panel
+          title="Where the citations appear"
+          description="Source types for the selected product"
+        >
+          <Ranks rows={data.product_sources[overviewProduct] ?? []} />
+        </Panel>
+      </div>
     </>
   );
 }

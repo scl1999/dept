@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 
 from visibility.config import Card
 from visibility.domain import Cell, Model, Prompt, Snapshot
+from visibility.openai_scan import answer_from_openai, request_body
 from visibility.router import (
     Gateway,
     Receipt,
@@ -65,20 +66,52 @@ class ScanRunner:
         self.router = router
         self.card = card
 
-    def run(self, scan: UUID, workers: int = 3) -> None:
+    def run(self, scan: UUID, workers: int = 3, preflight: bool = False) -> None:
         with self.store.scan_lock(scan):
             self.store.recover_interrupted(scan)
-            self._run_pending(scan, workers)
+            self._run_pending(scan, workers, preflight)
 
-    def _run_pending(self, scan: UUID, workers: int) -> None:
+    def _run_pending(self, scan: UUID, workers: int, preflight: bool) -> None:
         snapshot = self.store.snapshot(scan)
         if snapshot.card_version != self.card.version:
             raise ValueError("Scan must use its pinned card version")
         card_id = self.store.register(self.card)
         prompts = {p.key: p for p in snapshot.prompts}
         models = {m.key: m for m in snapshot.models}
-        pending = [cell for cell in snapshot.cells if cell.state == "pending"]
-        with ThreadPoolExecutor(max_workers=min(max(1, workers), 4)) as executor:
+        settings = self.card.openai
+        pending = [
+            cell
+            for cell in snapshot.cells
+            if cell.state == "pending"
+            and (not preflight or (settings and cell.prompt_key in settings.preflight))
+        ]
+        batches = [(pending, min(max(1, workers), 4))]
+        if settings:
+            # Use each model's own concurrency limit so worst-case reservations fit the cap.
+            batches = [
+                (
+                    [cell for cell in pending if cell.model_key == model.key],
+                    max(1, min(workers, settings.rates[model.id or ""].workers)),
+                )
+                for model in snapshot.models
+            ]
+        for cells, concurrency in batches:
+            if cells:
+                self._run_batch(
+                    scan, cells, prompts, models, card_id, snapshot.classify, concurrency
+                )
+
+    def _run_batch(
+        self,
+        scan: UUID,
+        cells: list[Cell],
+        prompts: dict[str, Prompt],
+        models: dict[str, Model],
+        card_id: int,
+        classify: bool,
+        workers: int,
+    ) -> None:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
             jobs = [
                 executor.submit(
                     self._cell,
@@ -87,9 +120,9 @@ class ScanRunner:
                     prompts[cell.prompt_key],
                     models[cell.model_key],
                     card_id,
-                    snapshot.classify,
+                    classify,
                 )
-                for cell in pending
+                for cell in cells
             ]
             for job in jobs:
                 job.result()
@@ -127,12 +160,25 @@ class ScanRunner:
             return
         detail = {"trace_id": str(trace.trace_id), "model_key": model.key, "prompt_key": prompt.key}
         try:
-            receipt = self._send(
-                scan, trace.run, answer_request(prompt, model, self.card), self.card.max_attempt_usd
-            )
-            answer = answer_from_response(receipt, model).model_copy(
-                update={"observed_at": datetime.now(UTC).isoformat()}
-            )
+            if settings := self.card.openai:
+                page_check = cell.repeat_no == 2
+                receipt = self._send(
+                    scan,
+                    trace.run,
+                    request_body(prompt, model, self.card, page_check),
+                    settings.rates[model.id or ""].reservation_usd,
+                )
+                answer = answer_from_openai(receipt, model, page_check, datetime.now(UTC))
+            else:
+                receipt = self._send(
+                    scan,
+                    trace.run,
+                    answer_request(prompt, model, self.card),
+                    self.card.max_attempt_usd,
+                )
+                answer = answer_from_response(receipt, model).model_copy(
+                    update={"observed_at": datetime.now(UTC).isoformat()}
+                )
             if enrich and answer.citations:
                 helper = self.store.helper(trace, card_id, self.card.extractor_model)
                 failure_code = None

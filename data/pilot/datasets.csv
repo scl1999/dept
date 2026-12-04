@@ -1,0 +1,6 @@
+id,label,mode,created_at,catalog_count,card_version,classify
+5d22231c-7e29-4615-99a4-100fe534fde8,OpenAI direct · 48 shopper questions,live,2026-12-04T11:25:53.773755+00:00,4553,3,false
+782af0f8-932b-4dde-96cf-5b7fdae70254,Point-of-purchase surfaces,surface,2026-12-01T16:18:53.550472+00:00,0,1,true
+69de1fe0-68f9-4c1d-9cbb-8a908472eee2,Bissell US · three-category live pilot,live,2026-12-01T16:09:14.380321+00:00,4553,2,true
+ad50448f-9bed-40da-a9fb-dbc0f080678d,Portable carpet cleaners · live model pilot,live,2026-12-01T16:04:56.716102+00:00,0,1,true
+demo,Bissell walkthrough,demo,\N,0,1,true

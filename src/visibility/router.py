@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from time import monotonic
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 from openai import APIConnectionError, APIStatusError, OpenAI
 from pydantic import Field, ValidationError
@@ -43,6 +43,7 @@ class Receipt:
     request_id: str | None
     ms: int
     headers_ms: int | None = None
+    cost_source: Literal["reported", "estimated", "no_charge"] = "reported"
 
     @property
     def cost(self) -> Decimal | None:

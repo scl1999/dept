@@ -1,0 +1,3 @@
+id,mode,state,finished_at,planned_count,passed_count,failed_count,error_count,skipped_count,accuracy_pct,gate_result,suite_key,version
+2cf69d13-46d4-472d-b494-30fb0995b0fa,hermetic,completed,2026-12-01 16:10:05.617601+00:00,3,3,0,0,0,100.0000,pass,citation-attribution,2
+d40afd23-d896-4c6b-b34d-1bbaff48915c,hermetic,completed,2026-12-04 11:28:50.343658+00:00,3,3,0,0,0,100.0000,pass,citation-attribution,3

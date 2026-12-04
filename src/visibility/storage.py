@@ -4,7 +4,7 @@ import hashlib
 import json
 import subprocess
 from collections.abc import Iterator, Sequence
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -107,7 +107,7 @@ class Store:
                         card.agent_key,
                         card.version,
                         card.schema_version,
-                        "openrouter-model-matrix",
+                        "openai-responses-matrix" if card.openai else "openrouter-model-matrix",
                         card.endpoint,
                         str(path.relative_to(ROOT)),
                         source.decode(),
@@ -127,8 +127,8 @@ class Store:
                 [(str(page.url), Jsonb(page.model_dump(mode="json"))) for page in pages],
             )
 
-    def catalog(self) -> list[Page]:
-        with self.connect() as conn:
+    def catalog(self, connection: psycopg.Connection[DictRow] | None = None) -> list[Page]:
+        with nullcontext(connection) if connection is not None else self.connect() as conn:
             return [
                 Page.model_validate(row["page"])
                 for row in conn.execute("SELECT page FROM visibility.catalog ORDER BY url")
@@ -160,16 +160,21 @@ class Store:
             )
         return scan_id
 
-    def scans(self) -> list[dict[str, Any]]:
-        with self.connect() as conn:
+    def scans(
+        self, connection: psycopg.Connection[DictRow] | None = None, limit: int | None = 100
+    ) -> list[dict[str, Any]]:
+        with nullcontext(connection) if connection is not None else self.connect() as conn:
             return list(
                 conn.execute(
-                    "SELECT id,label,mode,created_at FROM visibility.scan ORDER BY created_at DESC LIMIT 100"
+                    "SELECT id,label,mode,created_at FROM visibility.scan ORDER BY created_at DESC,id LIMIT %s",
+                    (limit,),
                 )
             )
 
-    def snapshot(self, scan: UUID) -> Snapshot:
-        with self.connect() as conn:
+    def snapshot(
+        self, scan: UUID, connection: psycopg.Connection[DictRow] | None = None
+    ) -> Snapshot:
+        with nullcontext(connection) if connection is not None else self.connect() as conn:
             row = conn.execute("SELECT plan FROM visibility.scan WHERE id=%s", (scan,)).fetchone()
             if row is None:
                 raise LookupError("Scan does not exist")
@@ -211,7 +216,7 @@ class Store:
                 ).fetchone()
                 state = "interrupted" if sent else "pending"
                 diagnostic = (
-                    "Prior worker stopped after dispatch. Check its OpenRouter receipt before rerunning."
+                    "Prior worker stopped after dispatch. Check its provider receipt before rerunning."
                     if sent
                     else None
                 )
@@ -344,7 +349,8 @@ class Store:
         choices = body.get("choices") or []
         generation = body.get("id")
         cost = receipt.cost
-        quality = "reported" if cost is not None else "unknown"
+        quality = receipt.cost_source if cost is not None else "unknown"
+        direct = body.get("provider") == "OpenAI direct"
         with self.connect() as conn:
             owner = None
             if generation:
@@ -358,10 +364,10 @@ class Store:
             saved_response = scrub_response(body)
             conn.execute(
                 """UPDATE llm_audit.llm_attempts SET state=%s, served_model=%s, provider=%s,
-                generation_id=%s, response_id=%s, openrouter_request_id=%s, accounted_by_attempt_id=%s,
+                generation_id=%s, response_id=%s, openrouter_request_id=%s, upstream_id=%s, accounted_by_attempt_id=%s,
                 response=%s,error=%s,http_status=%s,finish_reason=%s,finished_at=now(),duration_ms=%s,
                 headers_ms=%s,input_tokens=%s,output_tokens=%s,total_tokens=%s,reasoning_tokens=%s,
-                cache_read_tokens=%s,cache_write_tokens=%s,usage_details=%s,cost_usd=%s,cost_quality=%s,
+                cache_read_tokens=%s,cache_write_tokens=%s,usage_details=%s,cost_usd=%s,cost_quality=%s,cost_details=%s,
                 reservation_released_at=CASE WHEN %s OR %s THEN now() END
                 WHERE id=%s AND state='dispatching' """,
                 (
@@ -370,7 +376,8 @@ class Store:
                     body.get("provider"),
                     generation,
                     generation,
-                    receipt.request_id,
+                    receipt.request_id if not direct else None,
+                    receipt.request_id if direct else None,
                     owner,
                     Jsonb(saved_response),
                     Jsonb({"code": error}) if error else None,
@@ -387,11 +394,35 @@ class Store:
                     Jsonb(usage),
                     cost,
                     quality,
+                    Jsonb(usage.get("openai_billing") or {}),
                     cost is not None,
                     owner is not None,
                     attempt,
                 ),
             )
+            for action in usage.get("openai_web_actions") or []:
+                action_id = action.get("id")
+                if not isinstance(action_id, str):
+                    continue
+                conn.execute(
+                    """INSERT INTO llm_audit.tool_executions
+                    (agent_run_id,source_attempt_id,invocation_key,provider_tool_call_id,attempt_no,
+                     idempotency_key,tool_name,tool_version,origin,state,policy_decision,result,
+                     started_at,finished_at,cost_usd,cost_quality,cost_details,payload_redaction_version)
+                    VALUES (%s,%s,%s,%s,1,%s,%s,'1','provider',%s,'card-allowed',%s,now(),now(),
+                            0,'no_charge',%s,'public-v1') ON CONFLICT DO NOTHING""",
+                    (
+                        run,
+                        attempt,
+                        action_id,
+                        action_id,
+                        f"{attempt}:{action_id}",
+                        f"web_search.{action.get('type', 'unknown')}",
+                        "complete" if action.get("status") == "completed" else "failed",
+                        Jsonb(action),
+                        Jsonb({"billing": "included in the attempt estimate"}),
+                    ),
+                )
             tool_counts = usage.get("server_tool_use") or {}
             for count_key, tool_name in (
                 ("web_search_requests", "web_search"),
@@ -487,7 +518,16 @@ def inserted(cursor: psycopg.Cursor[DictRow]) -> int:
 
 def scrub_response(body: dict[str, Any]) -> dict[str, Any]:
     summary: dict[str, Any] = {
-        key: body[key] for key in ("id", "model", "provider", "usage") if key in body
+        key: body[key]
+        for key in (
+            "id",
+            "model",
+            "provider",
+            "usage",
+            "openai_output_text",
+            "openai_original_answer",
+        )
+        if key in body
     }
     options = body.get("choices") or []
     summary["choices"] = [

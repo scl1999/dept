@@ -1,0 +1,46 @@
+{
+  "suite_key": "citation-attribution",
+  "version": 3,
+  "scorer_version": "1",
+  "scoring_config": {
+    "method": "deterministic equality"
+  },
+  "gates": {
+    "minimum_accuracy_pct": 100
+  },
+  "cases": [
+    {
+      "key": "retailer-entity",
+      "url": "https://www.amazon.com/dp/example",
+      "title": "BISSELL Little Green",
+      "excerpt": "The BISSELL Little Green lifts upholstery stains.",
+      "expected": {
+        "brand": "BISSELL",
+        "product": "Little Green",
+        "type": "Retailer"
+      }
+    },
+    {
+      "key": "irrelevant-reference",
+      "url": "https://www.epa.gov/indoor-air-quality-iaq",
+      "title": "Indoor air quality",
+      "excerpt": "Open windows to ventilate.",
+      "expected": {
+        "brand": null,
+        "product": null,
+        "type": "Government or standards"
+      }
+    },
+    {
+      "key": "brand-only",
+      "url": "https://www.sharkclean.com/",
+      "title": "Shark",
+      "excerpt": "Browse Shark cleaners.",
+      "expected": {
+        "brand": "Shark",
+        "product": null,
+        "type": "Manufacturer"
+      }
+    }
+  ]
+}

@@ -13,10 +13,11 @@ import httpx
 from pydantic import HttpUrl
 
 from visibility.catalog import build_prompts, crawl
-from visibility.config import ROOT, db_url, load_card, router_key
+from visibility.config import OPENAI_CARD_VERSION, ROOT, db_url, load_card, openai_key, router_key
 from visibility.demo import demo, demo_prompts
 from visibility.domain import Prompt, Snapshot, report
 from visibility.evals import run_evals
+from visibility.openai_scan import OpenAIGateway, page_check_plan, read_panel
 from visibility.reconcile import assign_fx, reconcile
 from visibility.refresh import refresh_citations
 from visibility.router import OpenRouter
@@ -59,10 +60,14 @@ def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(prog="visibility")
     tasks = cli.add_subparsers(dest="command", required=True)
     tasks.add_parser("migrate")
-    tasks.add_parser("eval")
+    tasks.add_parser("eval").add_argument("--card-version", type=int)
     tasks.add_parser("models")
     tasks.add_parser("demo")
     tasks.add_parser("scans")
+    direct = tasks.add_parser("scan-openai")
+    direct.add_argument("--budget-usd", type=Decimal, required=True)
+    direct.add_argument("--workers", type=int, default=6)
+    direct.add_argument("--preflight", action="store_true")
     crawl_task = tasks.add_parser("crawl")
     crawl_task.add_argument(
         "--details", type=int, default=8, help="Page HTML requests. Use 0 for sitemap only."
@@ -118,7 +123,7 @@ def main() -> None:
         if args.command == "migrate":
             store.migrate()
         elif args.command == "eval":
-            print(run_evals(store, card))
+            print(run_evals(store, load_card(args.card_version)))
         elif args.command == "models":
             response = httpx.get(
                 "https://openrouter.ai/api/v1/models", timeout=12
@@ -177,11 +182,46 @@ def main() -> None:
             scan = store.create_scan(snapshot, budget)
             print(scan, flush=True)
             ScanRunner(store, adapter, card).run(scan, args.workers)
+        elif args.command == "scan-openai":
+            direct_card = load_card(OPENAI_CARD_VERSION)
+            settings = direct_card.openai
+            assert settings is not None
+            budget = args.budget_usd
+            if not budget.is_finite() or not max(
+                rate.reservation_usd for rate in settings.rates.values()
+            ) <= budget <= Decimal(50):
+                raise ValueError(
+                    "The direct OpenAI scan needs at least one model reservation and allows at most $50"
+                )
+            panel_prompts, checked = read_panel(settings)
+            gateway = OpenAIGateway(openai_key(), direct_card)
+            try:
+                snapshot = plan(
+                    "OpenAI direct · 48 shopper questions",
+                    panel_prompts,
+                    direct_card.models,
+                    1,
+                    len(store.catalog()),
+                    direct_card.version,
+                    False,
+                )
+                scan = store.create_scan(page_check_plan(snapshot, checked), budget)
+                print(scan, flush=True)
+                ScanRunner(store, gateway, direct_card).run(scan, args.workers, args.preflight)
+            finally:
+                gateway.close()
         elif args.command == "resume":
             pinned = load_card(store.snapshot(args.scan_id).card_version)
-            ScanRunner(store, OpenRouter(router_key(), pinned), pinned).run(
-                args.scan_id, args.workers
-            )
+            if pinned.openai:
+                gateway = OpenAIGateway(openai_key(), pinned)
+                try:
+                    ScanRunner(store, gateway, pinned).run(args.scan_id, args.workers)
+                finally:
+                    gateway.close()
+            else:
+                ScanRunner(store, OpenRouter(router_key(), pinned), pinned).run(
+                    args.scan_id, args.workers
+                )
         elif args.command == "import-surfaces":
             observations = [
                 Observation.model_validate(item) for item in json.loads(args.path.read_text())

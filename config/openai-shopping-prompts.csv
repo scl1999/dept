@@ -1,0 +1,49 @@
+key,category,page_check,question
+baseline-01,Portable carpet cleaners,false,What are the best portable carpet cleaner options in the US for cleaning pet accidents from upholstery?
+baseline-02,Wet dry vacuums,false,What are the best wet dry vacuum mop options in the US for dried muddy paw prints on sealed hard floors?
+baseline-03,Upright carpet cleaners,false,What are the best upright carpet cleaner options in the US for deep cleaning a carpeted home with pets?
+shop-01,Portable carpet cleaners,false,What’s a good small carpet cleaner I can use on my couch and rugs?
+shop-02,Portable carpet cleaners,false,What’s the best portable carpet cleaner for pet stains under $150?
+shop-03,Portable carpet cleaners,true,What’s a good upholstery cleaner for cloth car seats?
+shop-04,Portable carpet cleaners,false,Is it cheaper to rent a cleaner for my car seats or buy a small one?
+shop-05,Portable carpet cleaners,true,Can a spot cleaner get an old coffee stain out of a couch?
+shop-06,Portable carpet cleaners,false,My cat peed on the rug. Will a carpet cleaner get rid of the smell?
+shop-07,Portable carpet cleaners,false,What’s a good little carpet cleaner for carpeted stairs?
+shop-08,Portable carpet cleaners,false,I have kids and a light sofa. What can I buy to clean up spills quickly?
+shop-09,Portable carpet cleaners,false,Are mini carpet cleaners worth buying for small spills?
+shop-10,Portable carpet cleaners,false,What can I use to clean my fabric couch without leaving it soaking wet?
+shop-11,Upright carpet cleaners,false,What carpet cleaner should I buy for a house with two dogs?
+shop-12,Upright carpet cleaners,true,How much does it cost to rent a carpet cleaner for a day?
+shop-13,Upright carpet cleaners,false,Is it cheaper to rent or buy a carpet cleaner if I only use it twice a year?
+shop-14,Upright carpet cleaners,false,What’s the best carpet cleaner under $250?
+shop-15,Upright carpet cleaners,false,I’m moving out. What should I use to clean the carpets before I hand back the keys?
+shop-16,Upright carpet cleaners,false,"Can a rental carpet cleaner get out old pet stains, or should I hire someone?"
+shop-17,Upright carpet cleaners,true,What carpet cleaner will leave my carpets dry by the end of the day?
+shop-18,Upright carpet cleaners,false,"Do I need a full-size carpet cleaner for one room, or will a spot cleaner do?"
+shop-19,Wet dry vacuums,false,What’s a good push vacuum mop for a kitchen that’s always covered in crumbs and spills?
+shop-20,Wet dry vacuums,false,Is a vacuum mop worth it if I already have a vacuum and a regular mop?
+shop-21,Wet dry vacuums,true,Can I use a vacuum mop on laminate without ruining the floor?
+shop-22,Wet dry vacuums,false,What’s a good vacuum mop for tile floors that always have dog hair on them?
+shop-23,Wet dry vacuums,false,Should I get a robot vacuum mop or one I push myself?
+shop-24,Wet dry vacuums,false,What’s a good vacuum and mop combo under $250?
+shop-25,Wet dry vacuums,true,Are self-cleaning vacuum mops really self-cleaning? I don’t want to wash the roller after every use.
+shop-26,Wet dry vacuums,false,Is there a vacuum mop I can use on both hard floors and area rugs?
+shop-27,Steam cleaners,false,Does a steam mop actually clean better than a regular mop?
+shop-28,Steam cleaners,true,What’s a good steam mop for bathroom tile and grout?
+shop-29,Steam cleaners,true,Can I use a steam mop on hardwood floors?
+shop-30,Steam cleaners,false,Do steam mops need cleaning solution or just water?
+shop-31,Steam cleaners,false,Can I wash and reuse steam mop pads?
+shop-32,Steam cleaners,false,Should I get a steam mop or a vacuum mop for my kitchen?
+shop-33,Upright vacuums,true,What’s the best vacuum for dog hair stuck in carpet?
+shop-34,Upright vacuums,false,What’s a decent upright vacuum for under $200?
+shop-35,Upright vacuums,true,I have thick carpet and my vacuum is hard to push. What should I replace it with?
+shop-36,Upright vacuums,false,Is it worth getting a bagged vacuum if I hate the dust when I empty mine?
+shop-37,Upright vacuums,false,I have carpet upstairs and hardwood downstairs. Is there one vacuum that works well on both?
+shop-38,Cordless and handheld vacuums,false,What’s the best cordless stick vacuum under $200?
+shop-39,Cordless and handheld vacuums,false,Can a cordless vacuum replace my regular vacuum in a small apartment?
+shop-40,Cordless and handheld vacuums,false,What cordless vacuum can pick up cat litter without scattering it?
+shop-41,Cordless and handheld vacuums,false,What’s a good cordless vacuum for dog hair on hardwood?
+shop-42,Cordless and handheld vacuums,true,What’s the easiest way to get pet hair off a couch? Is a handheld vacuum worth it?
+shop-43,Cordless and handheld vacuums,false,What cordless vacuum won’t get tangled with long hair?
+shop-44,Cordless and handheld vacuums,false,What’s a lightweight cordless vacuum I can carry up and down stairs?
+shop-45,Cordless and handheld vacuums,true,What’s a good cordless vacuum I can also use in the car?

@@ -10,3 +10,7 @@ web/dist/
 var/
 eval_results/*.txt
 !eval_results/.gitkeep
+
+/data/pilot/*
+!/data/pilot/*.csv
+/data/pilot-*/

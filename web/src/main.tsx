@@ -52,8 +52,13 @@ function initialScan() {
     : "demo";
 }
 
+function initialView(): View {
+  const key = new URLSearchParams(window.location.search).get("view");
+  return views.find((item) => item.key === key)?.key ?? "overview";
+}
+
 function App() {
-  const [view, setView] = useState<View>("overview");
+  const [view, setView] = useState(initialView);
   const [scanId, setScanId] = useState(initialScan);
   const [scans, setScans] = useState<Scan[]>([]);
   const [snapshot, setSnapshot] = useState<Snapshot>();
@@ -121,9 +126,16 @@ function App() {
     else url.searchParams.set("scan", id);
     window.history.replaceState(null, "", url);
   }
+  function pickView(next: View) {
+    setView(next);
+    const url = new URL(window.location.href);
+    if (next === "overview") url.searchParams.delete("view");
+    else url.searchParams.set("view", next);
+    window.history.replaceState(null, "", url);
+  }
   function pickProduct(choice: string) {
     setProduct(choice);
-    setView("evidence");
+    pickView("evidence");
   }
   function changeFilters() {
     setProduct("");
@@ -148,7 +160,7 @@ function App() {
             <button
               className={view === key ? "selected" : ""}
               key={key}
-              onClick={() => setView(key)}
+              onClick={() => pickView(key)}
               aria-current={view === key ? "page" : undefined}
             >
               <Icon size={18} />
@@ -308,8 +320,8 @@ function App() {
             <Overview
               data={report}
               onProduct={pickProduct}
-              onEvidence={() => setView("evidence")}
-              onCoverage={() => setView("coverage")}
+              onEvidence={() => pickView("evidence")}
+              onCoverage={() => pickView("coverage")}
             />
           )}
           {view === "evidence" && report && snapshot && (
@@ -331,13 +343,13 @@ function App() {
                 prompts.some((prompt) => prompt.key === cell.prompt_key),
               )}
               prompts={prompts}
-              onOpen={() => setView("evidence")}
+              onOpen={() => pickView("evidence")}
             />
           )}
           {view === "method" && <Methodology />}
           <footer>
             <span>BISSELL visibility study · DEPT® take-home</span>
-            <button onClick={() => setView("method")}>
+            <button onClick={() => pickView("method")}>
               Measurement notes <ArrowDownRight size={13} />
             </button>
           </footer>
